@@ -4,35 +4,28 @@ export enum Role {
   ASSISTANT = 'assistant'
 }
 
+export enum AppMode {
+  ARCHITECT = 'architect',
+  IMPLEMENTATION = 'implementation',
+  SUPPORT = 'support'
+}
+
+export interface Task {
+  id: string;
+  text: string;
+  completed: boolean;
+}
+
 export interface Message {
   id: string;
   role: Role;
   content: string;
   timestamp: Date;
-}
-
-export interface HistoryItem {
-  id: string;
-  title: string;
-  version: string;
-  timestamp: Date;
-  messages: Message[];
-  summary: string;
-}
-
-export interface FirebaseConfig {
-  apiKey: string;
-  authDomain: string;
-  projectId: string;
-  storageBucket: string;
-  messagingSenderId: string;
-  appId: string;
+  tasks?: Task[];
 }
 
 export interface ChatState {
   messages: Message[];
   isLoading: boolean;
   error: string | null;
-  history: HistoryItem[];
-  isHistoryOpen: boolean;
 }
